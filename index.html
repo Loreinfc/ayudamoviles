@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Móvil Claro | Ayuda simple para entender tu móvil</title>
+  <meta name="description" content="Móvil Claro ayuda a personas sin conocimientos técnicos a resolver dudas básicas sobre el uso del móvil con explicaciones claras, visuales, humanas y sin tecnicismos." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              300: '#93c5fd',
+              400: '#60a5fa',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#1e3a8a'
+            },
+            coral: {
+              50: '#fff1f2',
+              100: '#ffe4e6',
+              200: '#fecdd3',
+              300: '#fda4af',
+              400: '#fb7185',
+              500: '#f43f5e'
+            },
+            gold: {
+              50: '#fffbeb',
+              100: '#fef3c7',
+              200: '#fde68a',
+              300: '#fcd34d',
+              400: '#fbbf24'
+            },
+            mint: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              200: '#a7f3d0',
+              300: '#6ee7b7',
+              400: '#34d399'
+            }
+          },
+          boxShadow: {
+            soft: '0 10px 30px rgba(15, 23, 42, 0.08)',
+            glow: '0 20px 40px rgba(37, 99, 235, 0.18)',
+            xlsoft: '0 24px 60px rgba(15, 23, 42, 0.14)'
+          },
+          backgroundImage: {
+            'hero-grid': 'radial-gradient(circle at 1px 1px, rgba(255,255,255,0.15) 1px, transparent 0)',
+            'soft-mesh': 'radial-gradient(circle at top left, rgba(96,165,250,0.25), transparent 32%), radial-gradient(circle at top right, rgba(251,113,133,0.18), transparent 28%), radial-gradient(circle at bottom left, rgba(52,211,153,0.18), transparent 28%)'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .hero-overlay {
+      background: linear-gradient(135deg, rgba(15,23,42,0.82), rgba(29,78,216,0.72), rgba(244,63,94,0.42));
+    }
+    .glass {
+      backdrop-filter: blur(12px);
+      background: rgba(255,255,255,0.14);
+    }
+    .section-blur::before {
+      content: '';
+      position: absolute;
+      width: 18rem;
+      height: 18rem;
+      border-radius: 9999px;
+      filter: blur(60px);
+      opacity: 0.28;
+      z-index: 0;
+    }
+    .gradient-text {
+      background: linear-gradient(90deg, #1d4ed8, #3b82f6, #f43f5e);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 bg-soft-mesh text-slate-800 antialiased">
+  <!-- Header -->
+  <header class="sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 backdrop-blur">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-8">
+      <a href="#inicio" class="flex items-center gap-3">
+        <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-600 text-lg font-bold text-white shadow-glow">MC</div>
+        <div>
+          <p class="text-base font-extrabold tracking-tight text-slate-900">Móvil Claro</p>
+          <p class="text-xs text-slate-500">Entiende tu móvil sin tecnicismos</p>
+        </div>
+      </a>
+
+      <nav class="hidden items-center gap-8 md:flex">
+        <a href="#como-funciona" class="text-sm font-medium text-slate-600 transition hover:text-brand-700">Cómo funciona</a>
+        <a href="#beneficios" class="text-sm font-medium text-slate-600 transition hover:text-brand-700">Beneficios</a>
+        <a href="#para-quien" class="text-sm font-medium text-slate-600 transition hover:text-brand-700">Para quién</a>
+        <a href="#contacto" class="rounded-full bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white shadow-soft transition hover:bg-brand-700">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="inicio" class="relative isolate overflow-hidden">
+    <div class="absolute inset-0 -z-20">
+      <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1800&q=80" alt="Personas utilizando el móvil de forma cotidiana" class="h-full w-full object-cover" />
+      <div class="hero-overlay absolute inset-0"></div>
+      <div class="absolute inset-0 bg-hero-grid bg-[size:26px_26px]"></div>
+    </div>
+
+    <div class="mx-auto grid min-h-[92vh] max-w-7xl items-center gap-12 px-6 py-20 lg:grid-cols-2 lg:px-8 lg:py-28">
+      <div class="text-white">
+        <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 glass px-4 py-2 text-sm font-medium text-white/90 shadow-soft">
+          <span class="inline-block h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
+          Ayuda clara, visual, humana y sin palabras difíciles
+        </div>
+        <h1 class="max-w-3xl text-4xl font-black leading-tight tracking-tight sm:text-5xl lg:text-6xl">
+          Resolver dudas del móvil <span class="text-brand-200">no debería parecer complicado</span>
+        </h1>
+        <p class="mt-6 max-w-2xl text-lg leading-8 text-slate-100 sm:text-xl">
+          Móvil Claro transforma explicaciones técnicas en ayudas fáciles de entender, para que cualquier persona pueda usar su teléfono con más autonomía, menos miedo y más confianza.
+        </p>
+        <p class="mt-4 max-w-2xl text-base leading-7 text-slate-200">
+          Pensado para personas mayores, usuarios no técnicos y familiares que hoy hacen de soporte improvisado. Una solución diseñada a partir de pains reales: bloqueo, confusión, vergüenza, dependencia y exceso de tecnicismos.
+        </p>
+
+        <div class="mt-8 flex flex-col gap-4 sm:flex-row">
+          <a href="#como-funciona" class="inline-flex items-center justify-center rounded-full bg-white px-6 py-3.5 text-sm font-bold text-brand-700 shadow-glow transition hover:bg-slate-100">
+            Ver cómo funciona
+          </a>
+          <a href="#impacto" class="inline-flex items-center justify-center rounded-full border border-white/30 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-white/10">
+            Ver el impacto
+          </a>
+        </div>
+
+        <div class="mt-10 grid max-w-2xl grid-cols-1 gap-4 sm:grid-cols-3">
+          <div class="rounded-2xl glass p-4 shadow-soft">
+            <p class="text-2xl font-black">Sin miedo</p>
+            <p class="mt-1 text-sm text-slate-100">Explicaciones calmadas y comprensibles</p>
+          </div>
+          <div class="rounded-2xl glass p-4 shadow-soft">
+            <p class="text-2xl font-black">Sin líos</p>
+            <p class="mt-1 text-sm text-slate-100">Lenguaje cotidiano en lugar de tecnicismos</p>
+          </div>
+          <div class="rounded-2xl glass p-4 shadow-soft">
+            <p class="text-2xl font-black">Con apoyo</p>
+            <p class="mt-1 text-sm text-slate-100">Comunidad y ayuda para no depender siempre de otros</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="relative">
+        <div class="mx-auto max-w-xl rounded-[2rem] border border-white/20 glass p-4 shadow-glow">
+          <div class="grid gap-4 lg:grid-cols-[0.95fr_1.05fr]">
+            <div class="overflow-hidden rounded-[1.6rem] bg-white shadow-soft">
+              <img src="https://images.unsplash.com/photo-1581579438747-1dc8d17bbce4?auto=format&fit=crop&w=900&q=80" alt="Persona mayor aprendiendo a usar el móvil con calma" class="h-full min-h-[240px] w-full object-cover" />
+            </div>
+            <div class="rounded-[1.6rem] bg-white p-5 shadow-soft">
+              <div class="mb-4 flex items-center justify-between gap-3">
+                <div>
+                  <p class="text-sm font-semibold text-slate-500">Ejemplo de ayuda</p>
+                  <h2 class="text-xl font-extrabold text-slate-900">No oigo el móvil</h2>
+                </div>
+                <div class="rounded-full bg-brand-50 px-3 py-1 text-xs font-bold text-brand-700">Paso a paso</div>
+              </div>
+
+              <div class="space-y-3">
+                <div class="rounded-2xl bg-slate-50 p-4 ring-1 ring-slate-100">
+                  <p class="text-sm font-semibold text-slate-900">1. Busca el dibujo del altavoz</p>
+                  <p class="mt-1 text-sm text-slate-600">Mira si aparece una campana tachada o si el volumen está muy bajo.</p>
+                </div>
+                <div class="rounded-2xl bg-slate-50 p-4 ring-1 ring-slate-100">
+                  <p class="text-sm font-semibold text-slate-900">2. Toca la rueda de opciones</p>
+                  <p class="mt-1 text-sm text-slate-600">Abre la parte donde tu móvil guarda el sonido y sube el nivel poco a poco.</p>
+                </div>
+                <div class="rounded-2xl bg-brand-50 p-4 ring-1 ring-brand-100">
+                  <p class="text-sm font-semibold text-brand-800">3. ¿Ahora se oye?</p>
+                  <p class="mt-1 text-sm text-brand-700">Si no, te proponemos otra comprobación sencilla sin palabras complicadas.</p>
+                </div>
+              </div>
+
+              <div class="mt-5 grid grid-cols-2 gap-3">
+                <button class="rounded-2xl bg-slate-100 px-4 py-3 text-sm font-semibold text-slate-700">No lo encuentro</button>
+                <button class="rounded-2xl bg-brand-600 px-4 py-3 text-sm font-semibold text-white">Sí, seguimos</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="absolute -left-4 top-8 hidden rounded-2xl bg-white/95 p-4 shadow-xlsoft backdrop-blur lg:block">
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-coral-500">Lenguaje real</p>
+          <p class="mt-1 text-sm font-medium text-slate-700">“Pulsa el botón verde”</p>
+        </div>
+
+        <div class="absolute -bottom-6 right-0 hidden rounded-2xl bg-white/95 p-4 shadow-xlsoft backdrop-blur lg:block">
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-600">Pensado para todos</p>
+          <p class="mt-1 text-sm font-medium text-slate-700">Mayores, familiares y principiantes</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Logos / confianza -->
+  <section class="border-y border-slate-200 bg-white/90">
+    <div class="mx-auto max-w-7xl px-6 py-8 lg:px-8">
+      <div class="grid gap-6 md:grid-cols-3">
+        <div class="rounded-2xl bg-brand-50 p-5 ring-1 ring-brand-100">
+          <p class="text-sm font-bold text-brand-700">Insight clave</p>
+          <p class="mt-2 text-sm leading-7 text-slate-700">El problema no es solo técnico: también hay miedo, vergüenza y sensación de dependencia.</p>
+        </div>
+        <div class="rounded-2xl bg-coral-50 p-5 ring-1 ring-coral-100">
+          <p class="text-sm font-bold text-coral-600">Hallazgo</p>
+          <p class="mt-2 text-sm leading-7 text-slate-700">Las personas buscan ayuda en foros, vídeos y familiares porque la ayuda técnica habitual no les habla claro.</p>
+        </div>
+        <div class="rounded-2xl bg-mint-50 p-5 ring-1 ring-mint-100">
+          <p class="text-sm font-bold text-emerald-700">Oportunidad</p>
+          <p class="mt-2 text-sm leading-7 text-slate-700">Traducir la tecnología al lenguaje cotidiano puede abrir una vía real de autonomía digital.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Problema -->
+  <section class="relative section-blur py-20">
+    <div class="before:left-0 before:top-6 before:bg-brand-300"></div>
+    <div class="mx-auto max-w-7xl px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <p class="text-sm font-bold uppercase tracking-[0.24em] text-brand-700">El problema</p>
+        <h2 class="mt-4 text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">La mayoría de las ayudas tecnológicas hablan un idioma que muchas personas no entienden</h2>
+        <p class="mt-6 text-lg leading-8 text-slate-600">
+          Muchas personas no fallan por falta de interés, sino porque se enfrentan a instrucciones llenas de tecnicismos, menús confusos y explicaciones poco humanas. Eso genera miedo, dependencia, cansancio y una sensación constante de “esto me supera”.
+        </p>
+        <p class="mt-4 text-base leading-7 text-slate-600">
+          A partir del trabajo de investigación previo, se repiten los mismos pains: no saber cómo enviar una foto, no entender por qué el móvil no suena, no encontrar una app, no saber configurar un móvil nuevo o sentir miedo de tocar algo y empeorar la situación.
+        </p>
+      </div>
+
+      <div class="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+        <div class="rounded-3xl bg-white p-6 shadow-soft ring-1 ring-slate-200">
+          <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-100 text-2xl">😟</div>
+          <h3 class="text-lg font-bold text-slate-900">Miedo a tocar algo</h3>
+          <p class="mt-3 text-sm leading-7 text-slate-600">Muchas personas evitan explorar el móvil por miedo a bloquearlo, borrar algo o no saber volver atrás.</p>
+        </div>
+        <div class="rounded-3xl bg-white p-6 shadow-soft ring-1 ring-slate-200">
+          <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-100 text-2xl">📱</div>
+          <h3 class="text-lg font-bold text-slate-900">Tareas básicas, gran frustración</h3>
+          <p class="mt-3 text-sm leading-7 text-slate-600">Enviar una foto, activar el WiFi o subir el volumen puede convertirse en una barrera cotidiana.</p>
+        </div>
+        <div class="rounded-3xl bg-white p-6 shadow-soft ring-1 ring-slate-200">
+          <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-100 text-2xl">🧭</div>
+          <h3 class="text-lg font-bold text-slate-900">Demasiados tecnicismos</h3>
+          <p class="mt-3 text-sm leading-7 text-slate-600">Palabras como “ajustes”, “notificaciones” o “sincronización” no siempre conectan con cómo el usuario ve su móvil.</p>
+        </div>
+        <div class="rounded-3xl bg-white p-6 shadow-soft ring-1 ring-slate-200">
+          <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-100 text-2xl">🤝</div>
+          <h3 class="text-lg font-bold text-slate-900">Dependencia de terceros</h3>
+          <p class="mt-3 text-sm leading-7 text-slate-600">Familiares y personas cercanas acaban siendo el soporte técnico improvisado una y otra vez.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cómo funciona -->
+  <section id="como-funciona" class="bg-slate-900 py-20 text-white">
+    <div class="mx-auto max-w-7xl px-6 lg:px-8">
+      <div class="mx-auto max-w-3xl text-center">
+        <p class="text-sm font-bold uppercase tracking-[0.24em] text-brand-300">Cómo funciona</p>
+        <h2 class="mt-4 text-3xl font-black tracking-tight sm:text-4xl">Una guía clara para resolver dudas reales del móvil</h2>
+        <p class="mt-6 text-lg leading-8 text-slate-300">El prototipo está pensado para validar algo muy simple: si las personas entienden y ejecutan mejor las instrucciones cuando se explican con objetos reales y palabras cotidianas.</p>
+      </div>
+
+      <div class="mt-14 grid gap-6 lg:grid-cols-4">
+        <div class="rounded-3xl border border-white/10 bg-white/5 p-6">
+          <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-500 text-lg font-black text-white">1</div>
+          <h3 class="text-lg font-bold">Elige tu problema</h3>
+          <p class="mt-3 text-sm leading-7 text-slate-300">Selecciona una duda frecuente: no oigo el móvil, no me llegan mensajes, no sé mandar una foto o no encuentro una aplicación.</p>
+        </div>
+        <div class="rounded-3xl border border-white/10 bg-white/5 p-6">
+          <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-500 text-lg font-black text-white">2</div>
+          <h3 class="text-lg font-bold">Recibe una explicación simple</h3>
+          <p class="mt-3 text-sm leading-7 text-slate-300">La guía sustituye palabras técnicas por referencias visuales fáciles de reconocer en la pantalla.</p>
+        </div>
+        <div class="rounded-3xl border border-white/10 bg-white/5 p-6">
+          <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-500 text-lg font-black text-white">3</div>
+          <h3 class="text-lg font-bold">Avanza paso a paso</h3>
+          <p class="mt-3 text-sm leading-7 text-slate-300">Solo ves una instrucción cada vez, con apoyo visual y lenguaje calmado para evitar saturación.</p>
+        </div>
+        <div class="rounded-3xl border border-white/10 bg-white/5 p-6">
+          <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-500 text-lg font-black text-white">4</div>
+          <h3 class="text-lg font-bold">Confirma si ya está resuelto</h3>
+          <p class="mt-3 text-sm leading-7 text-slate-300">Si funciona, genial. Si no, el sistema propone una comprobación adicional o una guía alternativa.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Beneficios -->
+  <section id="beneficios" class="py-20">
+    <div class="mx-auto max-w-7xl px-6 lg:px-8">
+      <div class="grid items-center gap-12 lg:grid-cols-2">
+        <div>
+          <p class="text-sm font-bold uppercase tracking-[0.24em] text-brand-700">Propuesta de valor</p>
+          <h2 class="mt-4 text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">No enseñamos tecnología como un manual. <span class="gradient-text">La traducimos al lenguaje real de las personas.</span></h2>
+          <p class="mt-6 text-lg leading-8 text-slate-600">
+            Móvil Claro convierte instrucciones técnicas en ayudas comprensibles, visuales y cercanas. Eso permite que más personas ganen autonomía y seguridad con su teléfono sin sentirse juzgadas ni perdidas.
+          </p>
+          <p class="mt-4 text-base leading-7 text-slate-600">
+            La propuesta nace de un insight muy claro: muchas personas no necesitan más información, sino una mejor traducción de la información. Menos términos abstractos, más referencias visuales y más acompañamiento emocional.
+          </p>
+
+          <div class="mt-8 space-y-5">
+            <div class="flex gap-4 rounded-2xl bg-white p-5 shadow-soft ring-1 ring-slate-200">
+              <div class="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-brand-100 text-brand-700">✓</div>
+              <div>
+                <h3 class="font-bold text-slate-900">Menos miedo, más confianza</h3>
+                <p class="mt-1 text-sm leading-7 text-slate-600">La ayuda está diseñada para acompañar sin abrumar y sin obligar al usuario a entender vocabulario técnico.</p>
+              </div>
+            </div>
+            <div class="flex gap-4 rounded-2xl bg-white p-5 shadow-soft ring-1 ring-slate-200">
+              <div class="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-coral-100 text-coral-500">✓</div>
+              <div>
+                <h3 class="font-bold text-slate-900">Más autonomía en el día a día</h3>
+                <p class="mt-1 text-sm leading-7 text-slate-600">Resolver dudas frecuentes como el sonido, el WiFi, WhatsApp o las fotos deja de depender siempre de otra persona.</p>
+              </div>
+            </div>
+            <div class="flex gap-4 rounded-2xl bg-white p-5 shadow-soft ring-1 ring-slate-200">
+              <div class="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-mint-100 text-emerald-700">✓</div>
+              <div>
+                <h3 class="font-bold text-slate-900">Explicaciones que sí se entienden</h3>
+                <p class="mt-1 text-sm leading-7 text-slate-600">Hablamos de “la rueda de opciones”, “el dibujo del altavoz” o “el botón verde”, no de conceptos abstractos que generan bloqueo.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid gap-6 sm:grid-cols-2">
+          <article class="overflow-hidden rounded-3xl bg-white shadow-xlsoft ring-1 ring-slate-200 sm:col-span-2">
+            <img src="https://images.unsplash.com/photo-1517677208171-0bc6725a3e60?auto=format&fit=crop&w=1200&q=80" alt="Persona mayor usando un móvil con apoyo y tranquilidad" class="h-64 w-full object-cover" />
+            <div class="p-6">
+              <h3 class="text-xl font-bold text-slate-900">Tecnología más humana</h3>
+              <p class="mt-2 text-sm leading-7 text-slate-600">Una solución pensada para quienes no quieren “aprender informática”, sino entender lo básico con claridad, tranquilidad y una sensación real de acompañamiento.</p>
+            </div>
+          </article>
+          <article class="overflow-hidden rounded-3xl bg-white shadow-xlsoft ring-1 ring-slate-200">
+            <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=900&q=80" alt="Comunidad y apoyo entre personas para resolver dudas del móvil" class="h-52 w-full object-cover" />
+            <div class="p-6">
+              <h3 class="text-lg font-bold text-slate-900">Comunidad de ayuda</h3>
+              <p class="mt-2 text-sm leading-7 text-slate-600">Un espacio para resolver dudas, compartir soluciones y sentirse acompañado por otras personas con necesidades similares.</p>
+            </div>
+          </article>
+          <article class="overflow-hidden rounded-3xl bg-white shadow-xlsoft ring-1 ring-slate-200">
+            <img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=900&q=80" alt="Aprendizaje visual del uso del móvil con ejemplos simples" class="h-52 w-full object-cover" />
+            <div class="p-6">
+              <h3 class="text-lg font-bold text-slate-900">Aprendizaje visual</h3>
+              <p class="mt-2 text-sm leading-7 text-slate-600">Capturas, pasos breves y referencias reales para comprender mejor cada acción y recordar qué hacer la próxima vez.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Personas -->
+  <section class="bg-slate-900 py-20 text-white">
+    <div class="mx-auto max-w-7xl px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <p class="text-sm font-bold uppercase tracking-[0.24em] text-brand-300">User Personas impactados</p>
+        <h2 class="mt-4 text-3xl font-black tracking-tight sm:text-4xl">Diseñado para personas distintas, unidas por el mismo dolor digital</h2>
+        <p class="mt-6 text-lg leading-8 text-slate-300">
+          La solución no está pensada solo para personas mayores. También ayuda a familiares que actúan como soporte técnico, a adultos con baja confianza digital y a usuarios que, aunque usan el móvil a diario, se bloquean cuando algo cambia o deja de funcionar.
+        </p>
+      </div>
+
+      <div class="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+        <div class="rounded-3xl border border-white/10 bg-white/5 p-6">
+          <h3 class="text-lg font-bold">Carmen Ruiz</h3>
+          <p class="mt-3 text-sm leading-7 text-slate-300">Quiere usar el móvil con más autonomía, sin sentir que molesta al pedir ayuda y sin miedo a tocar algo que no entiende.</p>
+        </div>
+        <div class="rounded-3xl border border-white/10 bg-white/5 p-6">
+          <h3 class="text-lg font-bold">David Moreno</h3>
+          <p class="mt-3 text-sm leading-7 text-slate-300">Hace de soporte técnico de su familia y necesita ayudas claras que pueda compartir sin repetir siempre lo mismo.</p>
+        </div>
+        <div class="rounded-3xl border border-white/10 bg-white/5 p-6">
+          <h3 class="text-lg font-bold">Laura Sánchez</h3>
+          <p class="mt-3 text-sm leading-7 text-slate-300">Usa el móvil a diario, pero cuando algo falla quiere respuestas inmediatas, visuales y sin rodeos ni tecnicismos.</p>
+        </div>
+        <div class="rounded-3xl border border-white/10 bg-white/5 p-6">
+          <h3 class="text-lg font-bold">Manuel Ortega</h3>
+          <p class="mt-3 text-sm leading-7 text-slate-300">No quiere aprender tecnología en profundidad; solo quiere que el móvil funcione de forma sencilla, estable y comprensible.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Para quién -->
+  <section id="para-quien" class="bg-white py-20">
+    <div class="mx-auto max-w-7xl px-6 lg:px-8">
+      <div class="mx-auto max-w-3xl text-center">
+        <p class="text-sm font-bold uppercase tracking-[0.24em] text-brand-700">Para quién</p>
+        <h2 class="mt-4 text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">Una solución pensada para personas reales, con necesidades reales</h2>
+        <p class="mt-6 text-lg leading-8 text-slate-600">Móvil Claro puede ayudar a perfiles distintos, pero con un punto en común: necesitan que la tecnología se explique de una manera más fácil, más cercana y más útil.</p>
+      </div>
+
+      <div class="mt-14 grid gap-6 lg:grid-cols-3">
+        <div class="rounded-3xl bg-gradient-to-br from-brand-50 to-white p-8 ring-1 ring-brand-100 shadow-soft">
+          <div class="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-100 text-2xl">👵</div>
+          <h3 class="text-xl font-bold text-slate-900">Personas mayores</h3>
+          <p class="mt-3 text-sm leading-7 text-slate-600">Quieren usar el móvil con más seguridad, comprender mejor lo que ven en pantalla y dejar de depender constantemente de otras personas para tareas básicas.</p>
+        </div>
+        <div class="rounded-3xl bg-gradient-to-br from-coral-50 to-white p-8 ring-1 ring-coral-100 shadow-soft">
+          <div class="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-coral-100 text-2xl">👨‍👩‍👧</div>
+          <h3 class="text-xl font-bold text-slate-900">Familiares y cuidadores</h3>
+          <p class="mt-3 text-sm leading-7 text-slate-600">Necesitan una forma más sencilla de ayudar sin repetir siempre las mismas explicaciones y sin traducir continuamente lenguaje técnico.</p>
+        </div>
+        <div class="rounded-3xl bg-gradient-to-br from-mint-50 to-white p-8 ring-1 ring-mint-100 shadow-soft">
+          <div class="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-mint-100 text-2xl">📲</div>
+          <h3 class="text-xl font-bold text-slate-900">Usuarios no técnicos</h3>
+          <p class="mt-3 text-sm leading-7 text-slate-600">Personas que usan el móvil todos los días, pero que se bloquean cuando aparece un fallo, un cambio visual o una opción que no entienden.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Impacto -->
+  <section id="impacto" class="py-20">
+    <div class="mx-auto max-w-7xl px-6 lg:px-8">
+      <div class="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
+        <div>
+          <p class="text-sm font-bold uppercase tracking-[0.24em] text-brand-700">Impacto esperado</p>
+          <h2 class="mt-4 text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">Qué queremos validar con este primer prototipo</h2>
+          <p class="mt-6 text-lg leading-8 text-slate-600">
+            El objetivo del MVP no es construir una plataforma compleja desde el primer día, sino comprobar algo muy concreto: si las personas con baja confianza digital entienden mejor una guía cuando está escrita con lenguaje visual, cotidiano y paso a paso.
+          </p>
+          <p class="mt-4 text-base leading-7 text-slate-600">
+            También queremos validar si esta forma de explicar reduce el miedo a tocar, disminuye la dependencia de familiares y mejora la percepción de autonomía digital en situaciones diarias como mandar una foto, activar el WiFi, escuchar un audio o cambiar ajustes básicos.
+          </p>
+        </div>
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div class="rounded-3xl bg-white p-6 shadow-soft ring-1 ring-slate-200">
+            <p class="text-3xl font-black text-brand-700">01</p>
+            <h3 class="mt-3 text-lg font-bold text-slate-900">Comprensión</h3>
+            <p class="mt-2 text-sm leading-7 text-slate-600">Medir si el usuario entiende las instrucciones sin pedir ayuda adicional.</p>
+          </div>
+          <div class="rounded-3xl bg-white p-6 shadow-soft ring-1 ring-slate-200">
+            <p class="text-3xl font-black text-coral-500">02</p>
+            <h3 class="mt-3 text-lg font-bold text-slate-900">Autonomía</h3>
+            <p class="mt-2 text-sm leading-7 text-slate-600">Ver si puede resolver pequeñas tareas cotidianas por sí mismo.</p>
+          </div>
+          <div class="rounded-3xl bg-white p-6 shadow-soft ring-1 ring-slate-200">
+            <p class="text-3xl font-black text-emerald-600">03</p>
+            <h3 class="mt-3 text-lg font-bold text-slate-900">Confianza</h3>
+            <p class="mt-2 text-sm leading-7 text-slate-600">Detectar si disminuye el miedo a tocar algo o empeorar el problema.</p>
+          </div>
+          <div class="rounded-3xl bg-white p-6 shadow-soft ring-1 ring-slate-200">
+            <p class="text-3xl font-black text-amber-500">04</p>
+            <h3 class="mt-3 text-lg font-bold text-slate-900">Valor compartible</h3>
+            <p class="mt-2 text-sm leading-7 text-slate-600">Comprobar si familiares y cuidadores ven útil reenviar estas guías a otras personas.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Diferenciación -->
+  <section class="bg-slate-950 py-20 text-white">
+    <div class="mx-auto max-w-7xl px-6 lg:px-8">
+      <div class="max-w-3xl text-center mx-auto">
+        <p class="text-sm font-bold uppercase tracking-[0.24em] text-brand-300">Diferenciación</p>
+        <h2 class="mt-4 text-3xl font-black tracking-tight sm:text-4xl">Lo que hace distinta a esta idea frente a otras ayudas tecnológicas</h2>
+        <p class="mt-6 text-lg leading-8 text-slate-300">No buscamos ser otro tutorial más. Queremos cambiar el idioma en que se explica el móvil, combinando claridad, acompañamiento y utilidad real para personas que hoy se sienten fuera del lenguaje digital.</p>
+      </div>
+
+      <div class="mt-14 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+        <div class="rounded-3xl border border-white/10 bg-white/5 p-6">
+          <h3 class="text-lg font-bold">Lenguaje cotidiano</h3>
+          <p class="mt-3 text-sm leading-7 text-slate-300">Hablamos como ve y nombra las cosas una persona real, no como lo haría un manual técnico.</p>
+        </div>
+        <div class="rounded-3xl border border-white/10 bg-white/5 p-6">
+          <h3 class="text-lg font-bold">Diseño calmado</h3>
+          <p class="mt-3 text-sm leading-7 text-slate-300">La experiencia busca reducir ansiedad, no solo resolver tareas. Eso cambia cómo se percibe la ayuda.</p>
+        </div>
+        <div class="rounded-3xl border border-white/10 bg-white/5 p-6">
+          <h3 class="text-lg font-bold">Valor para familias</h3>
+          <p class="mt-3 text-sm leading-7 text-slate-300">La solución no solo ayuda al usuario final, también al familiar que hoy hace de soporte repetitivo.</p>
+        </div>
+        <div class="rounded-3xl border border-white/10 bg-white/5 p-6">
+          <h3 class="text-lg font-bold">Base para una comunidad</h3>
+          <p class="mt-3 text-sm leading-7 text-slate-300">Puede crecer hacia un espacio compartido de ayuda entre iguales, guías, casos reales y apoyo continuo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA final -->
+  <section class="py-20">
+    <div class="mx-auto max-w-6xl px-6 lg:px-8">
+      <div class="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-brand-700 via-brand-600 to-coral-500 px-8 py-14 text-white shadow-glow sm:px-12">
+        <div class="absolute inset-0 bg-hero-grid bg-[size:24px_24px] opacity-20"></div>
+        <div class="relative grid items-center gap-8 lg:grid-cols-[1.3fr_0.7fr]">
+          <div>
+            <p class="text-sm font-bold uppercase tracking-[0.24em] text-brand-100">La oportunidad</p>
+            <h2 class="mt-4 text-3xl font-black tracking-tight sm:text-4xl">Cambiar el idioma con el que se explica la tecnología puede cambiar la vida de muchas personas</h2>
+            <p class="mt-6 max-w-3xl text-lg leading-8 text-white/90">Móvil Claro nace para demostrar que entender el móvil no debería depender de saber palabras técnicas. Con una explicación más humana, clara y visual, la autonomía digital puede estar al alcance de todos.</p>
+          </div>
+          <div class="flex justify-start lg:justify-end">
+            <a href="#contacto" class="inline-flex items-center justify-center rounded-full bg-white px-7 py-4 text-sm font-bold text-brand-700 shadow-soft transition hover:bg-slate-100">
+              Contactar por e-mail
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacto -->
+  <section id="contacto" class="border-t border-slate-200 bg-white py-20">
+    <div class="mx-auto max-w-5xl px-6 text-center lg:px-8">
+      <p class="text-sm font-bold uppercase tracking-[0.24em] text-brand-700">Contacto</p>
+      <h2 class="mt-4 text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">¿Te interesa esta solución?</h2>
+      <p class="mx-auto mt-6 max-w-2xl text-lg leading-8 text-slate-600">Si quieres saber más sobre el proyecto, aportar feedback o explorar una posible colaboración, puedes escribirnos directamente.</p>
+
+      <div class="mt-10 inline-flex flex-col items-center rounded-[2rem] bg-slate-50 px-8 py-8 shadow-soft ring-1 ring-slate-200">
+        <p class="text-sm font-medium text-slate-500">E-mail de contacto</p>
+        <a href="mailto:lorein.compras@gmail.com" class="mt-3 text-2xl font-black tracking-tight text-brand-700 break-all sm:text-3xl">lorein.compras@gmail.com</a>
+        <p class="mt-4 text-sm text-slate-500">Respuesta en la mayor brevedad posible.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-950 py-8 text-slate-400">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 text-center text-sm lg:flex-row lg:px-8 lg:text-left">
+      <p>© 2026 Móvil Claro. Concepto de landing page para validar una solución de ayuda móvil sin tecnicismos.</p>
+      <a href="#inicio" class="font-semibold text-slate-200 transition hover:text-white">Volver arriba ↑</a>
+    </div>
+  </footer>
+</body>
+</html>
